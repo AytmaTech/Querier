@@ -2,6 +2,7 @@ package com.aytmatech.querier.vendor;
 
 import com.aytmatech.querier.ColumnRef;
 import com.aytmatech.querier.DbFunction;
+import com.aytmatech.querier.Resolved;
 import com.aytmatech.querier.util.NameResolver;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -91,8 +92,7 @@ public final class PgDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved(
-              "EXTRACT(" + field.toUpperCase() + " FROM " + colSql + ")", Map.of());
+          return new Resolved("EXTRACT(" + field.toUpperCase() + " FROM " + colSql + ")", Map.of());
         });
   }
 
@@ -644,7 +644,7 @@ public final class PgDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved("CAST(" + colSql + " AS " + pgType + ")", Map.of());
+          return new Resolved("CAST(" + colSql + " AS " + pgType + ")", Map.of());
         });
   }
 

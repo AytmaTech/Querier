@@ -2,6 +2,7 @@ package com.aytmatech.querier.vendor;
 
 import com.aytmatech.querier.ColumnRef;
 import com.aytmatech.querier.DbFunction;
+import com.aytmatech.querier.Resolved;
 import com.aytmatech.querier.util.NameResolver;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -96,7 +97,7 @@ public final class MySqlDialectFunctions {
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
           String p = gen.next();
-          return new DbFunction.Resolved(
+          return new Resolved(
               "DATE_ADD(" + colSql + ", INTERVAL :" + p + " " + unit.toUpperCase() + ")",
               Map.of(p, amount));
         });
@@ -118,7 +119,7 @@ public final class MySqlDialectFunctions {
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
           String p = gen.next();
-          return new DbFunction.Resolved(
+          return new Resolved(
               "DATE_SUB(" + colSql + ", INTERVAL :" + p + " " + unit.toUpperCase() + ")",
               Map.of(p, amount));
         });
@@ -428,7 +429,7 @@ public final class MySqlDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved(
+          return new Resolved(
               "GROUP_CONCAT(" + colSql + " SEPARATOR '" + separator.replace("'", "''") + "')",
               Map.of());
         });
@@ -678,7 +679,7 @@ public final class MySqlDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved("CAST(" + colSql + " AS " + mysqlType + ")", Map.of());
+          return new Resolved("CAST(" + colSql + " AS " + mysqlType + ")", Map.of());
         });
   }
 }

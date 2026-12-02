@@ -1072,7 +1072,7 @@ public class Condition {
   public static Condition isNull(DbFunction fn) {
     return new Condition(
         (qs, gen) -> {
-          DbFunction.Resolved r = fn.resolveWithoutAlias(qs, gen);
+          Resolved r = fn.resolveWithoutAlias(qs, gen);
           return new Resolved(r.sql() + " " + SqlOperator.IS_NULL.getSql(), r.params());
         });
   }
@@ -1087,7 +1087,7 @@ public class Condition {
   public static Condition isNotNull(DbFunction fn) {
     return new Condition(
         (qs, gen) -> {
-          DbFunction.Resolved r = fn.resolveWithoutAlias(qs, gen);
+          Resolved r = fn.resolveWithoutAlias(qs, gen);
           return new Resolved(r.sql() + " " + SqlOperator.IS_NOT_NULL.getSql(), r.params());
         });
   }
@@ -1107,7 +1107,7 @@ public class Condition {
   public static Condition between(DbFunction fn, Object min, Object max) {
     return new Condition(
         (qs, gen) -> {
-          DbFunction.Resolved r = fn.resolveWithoutAlias(qs, gen);
+          Resolved r = fn.resolveWithoutAlias(qs, gen);
           String p1 = gen.next();
           String p2 = gen.next();
           Map<String, Object> params = new HashMap<>(r.params());
@@ -1142,7 +1142,7 @@ public class Condition {
   public static Condition in(DbFunction fn, Collection<?> values) {
     return new Condition(
         (qs, gen) -> {
-          DbFunction.Resolved r = fn.resolveWithoutAlias(qs, gen);
+          Resolved r = fn.resolveWithoutAlias(qs, gen);
           String p = gen.next();
           Map<String, Object> params = new HashMap<>(r.params());
           params.put(p, values);
@@ -1161,7 +1161,7 @@ public class Condition {
   private static Condition dbFunctionValueCondition(DbFunction fn, SqlOperator op, Object value) {
     return new Condition(
         (qs, gen) -> {
-          DbFunction.Resolved r = fn.resolveWithoutAlias(qs, gen);
+          Resolved r = fn.resolveWithoutAlias(qs, gen);
           String p = gen.next();
           Map<String, Object> params = new HashMap<>(r.params());
           params.put(p, value);

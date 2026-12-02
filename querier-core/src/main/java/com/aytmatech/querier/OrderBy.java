@@ -173,7 +173,7 @@ public class OrderBy {
       return new Resolved(cwResolved.sql() + " " + direction.getSql(), cwResolved.params());
     }
     if (dbFunction != null) {
-      DbFunction.Resolved fnResolved = dbFunction.resolveWithoutAlias(quoteStrategy, gen);
+      Resolved fnResolved = dbFunction.resolveWithoutAlias(quoteStrategy, gen);
       return new Resolved(fnResolved.sql() + " " + direction.getSql(), fnResolved.params());
     }
     return new Resolved(toSql(quoteStrategy), params);
