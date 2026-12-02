@@ -16,6 +16,7 @@ public class Select {
   private final Condition whereCondition;
   private final List<ColumnRef<?, ?>> groupByColumnRefs;
   private final List<DbFunction> groupByDbFunctions;
+  private final List<Expression> groupByExpressions;
   private final Condition havingCondition;
   private final List<OrderBy> orderByList;
   private final Integer limit;
@@ -45,6 +46,7 @@ public class Select {
     this.whereCondition = builder.whereCondition;
     this.groupByColumnRefs = builder.groupByColumnRefs;
     this.groupByDbFunctions = builder.groupByDbFunctions;
+    this.groupByExpressions = builder.groupByExpressions;
     this.havingCondition = builder.havingCondition;
     this.orderByList = builder.orderByList;
     this.limit = builder.limit;
@@ -331,6 +333,10 @@ public class Select {
         groupByColumns.add(fnResolved.sql());
         allParams.putAll(fnResolved.params());
       }
+      for (Expression expression : groupByExpressions) {
+        groupByColumns.add(expression.getSql());
+        allParams.putAll(expression.getParams());
+      }
       sql.append(" ")
           .append(SqlClause.GROUP_BY.getSql())
           .append(" ")
@@ -548,6 +554,7 @@ public class Select {
     private Condition whereCondition;
     private final List<ColumnRef<?, ?>> groupByColumnRefs = new ArrayList<>();
     private final List<DbFunction> groupByDbFunctions = new ArrayList<>();
+    private final List<Expression> groupByExpressions = new ArrayList<>();
     private Condition havingCondition;
     private final List<OrderBy> orderByList = new ArrayList<>();
     private Integer limit;
@@ -814,6 +821,17 @@ public class Select {
      */
     public final Builder groupBy(DbFunction... dbFunctions) {
       groupByDbFunctions.addAll(Arrays.asList(dbFunctions));
+      return this;
+    }
+
+    /**
+     * Adds GROUP BY columns.
+     *
+     * @param expressions the expressions to group by
+     * @return this builder for chaining
+     */
+    public final Builder groupBy(Expression... expressions) {
+      groupByExpressions.addAll(Arrays.asList(expressions));
       return this;
     }
 
