@@ -2,6 +2,7 @@ package com.aytmatech.querier.vendor;
 
 import com.aytmatech.querier.ColumnRef;
 import com.aytmatech.querier.DbFunction;
+import com.aytmatech.querier.Resolved;
 import com.aytmatech.querier.util.NameResolver;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +86,7 @@ public final class MsSqlDialectFunctions {
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
           String p = gen.next();
-          return new DbFunction.Resolved(
+          return new Resolved(
               "DATEADD(" + unit.toLowerCase() + ", :" + p + ", " + colSql + ")", Map.of(p, amount));
         });
   }
@@ -500,7 +501,7 @@ public final class MsSqlDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved("CAST(" + colSql + " AS " + sqlServerType + ")", Map.of());
+          return new Resolved("CAST(" + colSql + " AS " + sqlServerType + ")", Map.of());
         });
   }
 
@@ -519,8 +520,7 @@ public final class MsSqlDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved(
-              "TRY_CAST(" + colSql + " AS " + sqlServerType + ")", Map.of());
+          return new Resolved("TRY_CAST(" + colSql + " AS " + sqlServerType + ")", Map.of());
         });
   }
 
@@ -542,7 +542,7 @@ public final class MsSqlDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved(
+          return new Resolved(
               "CONVERT(" + sqlServerType + ", " + colSql + ", " + style + ")", Map.of());
         });
   }

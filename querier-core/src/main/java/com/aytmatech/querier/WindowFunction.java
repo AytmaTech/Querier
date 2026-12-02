@@ -117,7 +117,7 @@ public class WindowFunction {
       funcSql = aggResolved.sql();
       allParams.putAll(aggResolved.params());
     } else if (dbFunction != null) {
-      DbFunction.Resolved fnResolved = dbFunction.resolveWithoutAlias(strategy, gen);
+      Resolved fnResolved = dbFunction.resolveWithoutAlias(strategy, gen);
       funcSql = fnResolved.sql();
       allParams.putAll(fnResolved.params());
     }

@@ -37,61 +37,6 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class DbFunction {
 
   /**
-   * Carries a resolved SQL fragment and its bound parameters.
-   *
-   * @param sql the SQL fragment
-   * @param params the bound parameters
-   * @deprecated Use {@link com.aytmatech.querier.Resolved} instead
-   */
-  @Deprecated(forRemoval = true)
-  public record Resolved(String sql, Map<String, Object> params) {
-
-    /**
-     * Creates a new {@code Resolved} instance with the given SQL fragment and bound parameters.
-     *
-     * @param sql the SQL fragment
-     * @param params the bound parameters
-     * @deprecated Use {@link com.aytmatech.querier.Resolved#Resolved(String, Map)} instead
-     */
-    @Deprecated(forRemoval = true)
-    public Resolved(String sql, Map<String, Object> params) {
-      this.sql = sql;
-      this.params = Map.copyOf(params);
-    }
-  }
-
-  /**
-   * Functional interface for fully-custom SQL resolution. Use this for non-standard function syntax
-   * such as {@code CAST(col AS type)} or {@code EXTRACT(EPOCH FROM col)}.
-   *
-   * <pre>{@code
-   * DbFunction.custom((strategy, gen) -> {
-   *     NameResolver.TableAndColumnName tcn = NameResolver.resolve(col);
-   *     String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-   *     return new DbFunction.Resolved("CAST(" + colSql + " AS TEXT)", Map.of());
-   * })
-   * }</pre>
-   *
-   * @deprecated Use {@link com.aytmatech.querier.Resolver} instead
-   */
-  @FunctionalInterface
-  @Deprecated(forRemoval = true)
-  public interface Resolver {
-
-    /**
-     * Resolves the SQL fragment and bound parameters for a database function call.
-     *
-     * @param strategy the quoting strategy to apply to table and column names
-     * @param gen the parameter name generator to use for any bound parameters
-     * @return a {@code Resolved} instance containing the SQL fragment and bound parameters
-     * @deprecated Use {@link com.aytmatech.querier.Resolver#resolve(QuoteStrategy,
-     *     ParamNameGenerator)} instead
-     */
-    @Deprecated(forRemoval = true)
-    Resolved resolve(QuoteStrategy strategy, ParamNameGenerator gen);
-  }
-
-  /**
    * A typed argument for a {@link DbFunction}.
    *
    * <ul>

@@ -2,6 +2,7 @@ package com.aytmatech.querier.vendor;
 
 import com.aytmatech.querier.ColumnRef;
 import com.aytmatech.querier.DbFunction;
+import com.aytmatech.querier.Resolved;
 import com.aytmatech.querier.util.NameResolver;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -159,8 +160,7 @@ public final class OracleDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved(
-              "EXTRACT(" + field.toUpperCase() + " FROM " + colSql + ")", Map.of());
+          return new Resolved("EXTRACT(" + field.toUpperCase() + " FROM " + colSql + ")", Map.of());
         });
   }
 
@@ -221,7 +221,7 @@ public final class OracleDialectFunctions {
    * @return a {@link DbFunction} representing the current date and time
    */
   public static DbFunction sysdate() {
-    return DbFunction.custom((strategy, gen) -> new DbFunction.Resolved("SYSDATE", Map.of()));
+    return DbFunction.custom((strategy, gen) -> new Resolved("SYSDATE", Map.of()));
   }
 
   /**
@@ -232,7 +232,7 @@ public final class OracleDialectFunctions {
    * @return a {@link DbFunction} representing the current timestamp
    */
   public static DbFunction systimestamp() {
-    return DbFunction.custom((strategy, gen) -> new DbFunction.Resolved("SYSTIMESTAMP", Map.of()));
+    return DbFunction.custom((strategy, gen) -> new Resolved("SYSTIMESTAMP", Map.of()));
   }
 
   /**
@@ -493,7 +493,7 @@ public final class OracleDialectFunctions {
           String orderSql =
               strategy.quote(orderTcn.tableName()) + "." + strategy.quote(orderTcn.columnName());
           String direction = ascending ? "ASC" : "DESC";
-          return new DbFunction.Resolved(
+          return new Resolved(
               "LISTAGG("
                   + colSql
                   + ", '"
@@ -707,7 +707,7 @@ public final class OracleDialectFunctions {
             params.put(p, arg);
           }
           sb.append(")");
-          return new DbFunction.Resolved(sb.toString(), Map.copyOf(params));
+          return new Resolved(sb.toString(), Map.copyOf(params));
         });
   }
 
@@ -759,7 +759,7 @@ public final class OracleDialectFunctions {
     return DbFunction.custom(
         (strategy, gen) -> {
           String colSql = strategy.quote(tcn.tableName()) + "." + strategy.quote(tcn.columnName());
-          return new DbFunction.Resolved("CAST(" + colSql + " AS " + oracleType + ")", Map.of());
+          return new Resolved("CAST(" + colSql + " AS " + oracleType + ")", Map.of());
         });
   }
 

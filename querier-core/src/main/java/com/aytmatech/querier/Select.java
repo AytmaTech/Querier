@@ -15,6 +15,7 @@ public class Select {
   private final List<JoinClause> joins;
   private final Condition whereCondition;
   private final List<ColumnRef<?, ?>> groupByColumnRefs;
+  private final List<DbFunction> groupByDbFunctions;
   private final Condition havingCondition;
   private final List<OrderBy> orderByList;
   private final Integer limit;
@@ -43,6 +44,7 @@ public class Select {
     this.joins = builder.joins;
     this.whereCondition = builder.whereCondition;
     this.groupByColumnRefs = builder.groupByColumnRefs;
+    this.groupByDbFunctions = builder.groupByDbFunctions;
     this.havingCondition = builder.havingCondition;
     this.orderByList = builder.orderByList;
     this.limit = builder.limit;
@@ -280,7 +282,7 @@ public class Select {
           selectSqls.add(r.sql());
           allParams.putAll(r.params());
         } else if (item instanceof DbFunction fn) {
-          DbFunction.Resolved r = fn.resolve(quoteStrategy, paramGen);
+          Resolved r = fn.resolve(quoteStrategy, paramGen);
           selectSqls.add(r.sql());
           allParams.putAll(r.params());
         }
@@ -317,12 +319,17 @@ public class Select {
       allParams.putAll(cr.params());
     }
 
-    if (!groupByColumnRefs.isEmpty()) {
+    if (!groupByColumnRefs.isEmpty() || !groupByDbFunctions.isEmpty()) {
       List<String> groupByColumns = new ArrayList<>();
       for (ColumnRef<?, ?> columnRef : groupByColumnRefs) {
         NameResolver.TableAndColumnName tableAndColumnName =
             NameResolver.resolve(columnRef, quoteStrategy);
         groupByColumns.add(tableAndColumnName.tableName() + "." + tableAndColumnName.columnName());
+      }
+      for (DbFunction dbFunction : groupByDbFunctions) {
+        Resolved fnResolved = dbFunction.resolve(quoteStrategy, paramGen);
+        groupByColumns.add(fnResolved.sql());
+        allParams.putAll(fnResolved.params());
       }
       sql.append(" ")
           .append(SqlClause.GROUP_BY.getSql())
@@ -540,6 +547,7 @@ public class Select {
     private final List<JoinClause> joins = new ArrayList<>();
     private Condition whereCondition;
     private final List<ColumnRef<?, ?>> groupByColumnRefs = new ArrayList<>();
+    private final List<DbFunction> groupByDbFunctions = new ArrayList<>();
     private Condition havingCondition;
     private final List<OrderBy> orderByList = new ArrayList<>();
     private Integer limit;
@@ -795,6 +803,17 @@ public class Select {
     @SafeVarargs
     public final <T, R> Builder groupBy(ColumnRef<T, R>... columnRefs) {
       groupByColumnRefs.addAll(Arrays.asList(columnRefs));
+      return this;
+    }
+
+    /**
+     * Adds GROUP BY columns.
+     *
+     * @param dbFunctions the database functions to group by
+     * @return this builder for chaining
+     */
+    public final Builder groupBy(DbFunction... dbFunctions) {
+      groupByDbFunctions.addAll(Arrays.asList(dbFunctions));
       return this;
     }
 

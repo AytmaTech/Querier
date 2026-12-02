@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.aytmatech.querier.model.Order;
 import com.aytmatech.querier.model.OrderStatus;
+import com.aytmatech.querier.vendor.PgDialectFunctions;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
@@ -147,5 +148,43 @@ class SelectTest {
             + " ORDER BY orders.total DESC, orders.id ASC LIMIT 10 OFFSET 5",
         sp.sql());
     assertEquals(2, sp.params().size());
+  }
+
+  @Test
+  void testSelectGroupByColumnRef() {
+    Select select =
+        Select.builder()
+            .select(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM-DD").as("sales_day"))
+            .select(Aggregate.sum(Order::getTotal).as("revenue"))
+            .from(Order.class)
+            .groupBy(Order::getCreatedAt)
+            .orderBy(OrderBy.asc(Order::getCreatedAt))
+            .build();
+
+    Select.SqlAndParams sp = select.toSqlAndParams();
+
+    assertEquals(
+        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM-DD') AS sales_day, SUM(orders.total) AS revenue FROM orders GROUP BY orders.created_at ORDER BY orders.created_at ASC",
+        sp.sql());
+    assertTrue(sp.params().isEmpty());
+  }
+
+  @Test
+  void testSelectGroupByDbFunction() {
+    Select select =
+        Select.builder()
+            .select(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM-DD").as("sales_day"))
+            .select(Aggregate.sum(Order::getTotal).as("revenue"))
+            .from(Order.class)
+            .groupBy(PgDialectFunctions.dateTrunc("month", Order::getCreatedAt))
+            .orderBy(OrderBy.asc(PgDialectFunctions.dateTrunc("month", Order::getCreatedAt)))
+            .build();
+
+    Select.SqlAndParams sp = select.toSqlAndParams();
+
+    assertEquals(
+        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM-DD') AS sales_day, SUM(orders.total) AS revenue FROM orders GROUP BY DATE_TRUNC('month', orders.created_at) ORDER BY DATE_TRUNC('month', orders.created_at) ASC",
+        sp.sql());
+    assertTrue(sp.params().isEmpty());
   }
 }
