@@ -156,15 +156,17 @@ class SelectTest {
         Select.builder()
             .select(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM-DD").as("sales_day"))
             .select(Aggregate.sum(Order::getTotal).as("revenue"))
+            .select(Order::getStatus, "status")
             .from(Order.class)
-            .groupBy(Order::getCreatedAt)
-            .orderBy(OrderBy.asc(Order::getCreatedAt))
+            .groupBy(Order::getStatus)
+            .groupBy(Expression.raw("sales_day"))
+            .orderBy(OrderBy.asc(Order::getStatus), OrderBy.asc("sales_day"))
             .build();
 
     Select.SqlAndParams sp = select.toSqlAndParams();
 
     assertEquals(
-        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM-DD') AS sales_day, SUM(orders.total) AS revenue FROM orders GROUP BY orders.created_at ORDER BY orders.created_at ASC",
+        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM-DD') AS sales_day, SUM(orders.total) AS revenue, orders.status AS status FROM orders GROUP BY orders.status, sales_day ORDER BY orders.status ASC, sales_day ASC",
         sp.sql());
     assertTrue(sp.params().isEmpty());
   }
@@ -173,17 +175,17 @@ class SelectTest {
   void testSelectGroupByDbFunction() {
     Select select =
         Select.builder()
-            .select(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM-DD").as("sales_day"))
+            .select(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM").as("sales_month"))
             .select(Aggregate.sum(Order::getTotal).as("revenue"))
             .from(Order.class)
-            .groupBy(PgDialectFunctions.dateTrunc("month", Order::getCreatedAt))
-            .orderBy(OrderBy.asc(PgDialectFunctions.dateTrunc("month", Order::getCreatedAt)))
+            .groupBy(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM"))
+            .orderBy(OrderBy.asc(PgDialectFunctions.toChar(Order::getCreatedAt, "YYYY-MM")))
             .build();
 
     Select.SqlAndParams sp = select.toSqlAndParams();
 
     assertEquals(
-        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM-DD') AS sales_day, SUM(orders.total) AS revenue FROM orders GROUP BY DATE_TRUNC('month', orders.created_at) ORDER BY DATE_TRUNC('month', orders.created_at) ASC",
+        "SELECT TO_CHAR(orders.created_at, 'YYYY-MM') AS sales_month, SUM(orders.total) AS revenue FROM orders GROUP BY TO_CHAR(orders.created_at, 'YYYY-MM') ORDER BY TO_CHAR(orders.created_at, 'YYYY-MM') ASC",
         sp.sql());
     assertTrue(sp.params().isEmpty());
   }
