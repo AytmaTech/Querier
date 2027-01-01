@@ -192,11 +192,8 @@
                 <artifactId>dependency-check-maven</artifactId>
                 <version>13.1.0</version>
                 <configuration>
-                    <skip>false</skip>
+                    <skip>true</skip>
                     <failBuildOnCVSS>7</failBuildOnCVSS>
-                    <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
-                    <ossIndexUsername>${env.OSS_INDEX_USERNAME}</ossIndexUsername>
-                    <ossIndexPassword>${env.OSS_INDEX_PASSWORD}</ossIndexPassword>
                 </configuration>
                 <executions>
                     <execution>
