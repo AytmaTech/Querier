@@ -11,7 +11,12 @@ import java.util.Objects;
  * <p>Instances are created by {@link AiSchemaInspector} from the entity's annotations and getter
  * signatures. Optional {@link #synonyms()} and {@link #description()} allow business semantics to
  * be added without modifying the entity class.
+ *
+ * @deprecated Since 2.1.0. The SQL-first generation path that required schema context is
+ *     deprecated. Use {@link com.aytmatech.querier.ai.catalog.QueryCatalog} with {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierTool}-annotated methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class AiEntityField {
 
   private final String getterName;

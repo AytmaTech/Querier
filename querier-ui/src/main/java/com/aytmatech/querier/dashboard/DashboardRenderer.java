@@ -12,7 +12,7 @@ import java.util.Map;
  *
  * <ol>
  *   <li>Executes every widget's {@link com.aytmatech.querier.Select} query via the supplied {@link
- *       QueryRunner}.
+ *       com.aytmatech.querier.QueryRunner}.
  *   <li>Maps each result-set through {@link ChartDataMapper} to produce Chart.js data.
  *   <li>Generates a responsive CSS grid of {@code <canvas>} elements.
  *   <li>Inlines a {@code <script>} block containing one {@code new Chart(…)} call per widget.
@@ -63,7 +63,7 @@ public class DashboardRenderer {
   private static final String DEFAULT_CHART_JS_URL = "https://cdn.jsdelivr.net/npm/chart.js";
 
   private final Dashboard dashboard;
-  private final QueryRunner queryRunner;
+  private final com.aytmatech.querier.QueryRunner queryRunner;
   private final String chartJsUrl;
   private final boolean omitChartJsScriptElement;
 
@@ -489,7 +489,7 @@ public class DashboardRenderer {
   public static class Builder {
 
     private Dashboard dashboard;
-    private QueryRunner queryRunner;
+    private com.aytmatech.querier.QueryRunner queryRunner;
     private String chartJsUrl;
     private boolean omitChartJsScriptElement = false;
 
@@ -516,7 +516,7 @@ public class DashboardRenderer {
      * @param queryRunner the query runner
      * @return this builder
      */
-    public Builder queryRunner(QueryRunner queryRunner) {
+    public Builder queryRunner(com.aytmatech.querier.QueryRunner queryRunner) {
       this.queryRunner = queryRunner;
       return this;
     }

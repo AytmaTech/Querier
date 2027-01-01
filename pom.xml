@@ -47,7 +47,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <maven.compiler.release>17</maven.compiler.release>
         <junit.version>5.11.4</junit.version>
-        <jackson-databind.version>2.23.0</jackson-databind.version>
+        <jackson-databind.version>2.23.1</jackson-databind.version>
+        <jackson-dataformat-yaml.version>2.23.1</jackson-dataformat-yaml.version>
     </properties>
 
     <dependencyManagement>
@@ -86,6 +87,12 @@
                 <artifactId>jackson-databind</artifactId>
                 <version>${jackson-databind.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.dataformat</groupId>
+                <artifactId>jackson-dataformat-yaml</artifactId>
+                <version>${jackson-dataformat-yaml.version}</version>
+                <optional>true</optional>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -101,6 +108,7 @@
                     <release>17</release>
                     <compilerArgs>
                         <arg>-Xlint:deprecation</arg>
+                        <arg>-parameters</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>
@@ -182,7 +190,7 @@
             <plugin>
                 <groupId>org.owasp</groupId>
                 <artifactId>dependency-check-maven</artifactId>
-                <version>13.0.0</version>
+                <version>13.1.0</version>
                 <configuration>
                     <skip>true</skip>
                     <failBuildOnCVSS>7</failBuildOnCVSS>

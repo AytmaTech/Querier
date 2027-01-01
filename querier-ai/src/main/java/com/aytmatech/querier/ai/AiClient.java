@@ -1,6 +1,7 @@
 package com.aytmatech.querier.ai;
 
 import com.aytmatech.querier.ai.error.AiException;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Provider-neutral interface used by all Querier AI features to communicate with an
@@ -29,6 +30,34 @@ public interface AiClient {
    * @throws AiException on any transport, authentication, rate-limit, or parsing failure
    */
   AiResponse send(AiRequest request) throws AiException;
+
+  /**
+   * Sends a request to the configured endpoint asynchronously and returns a future that completes
+   * with the normalised response when the HTTP response arrives.
+   *
+   * <p>Does not block the calling thread. The returned {@link CompletableFuture} is backed by the
+   * HTTP client's NIO event loop so no thread is occupied during network I/O wait. Use this in
+   * async flows — specifically inside {@code thenComposeAsync} chains in the multi-agent graph
+   * executor — to keep pool threads free for other work.
+   *
+   * <p>Capability checks are performed <em>eagerly</em> (before submitting to the HTTP layer) and
+   * throw {@link AiException} directly. All transport-level failures (timeout, connection refused,
+   * malformed response) complete the returned future exceptionally with a {@link
+   * java.util.concurrent.CompletionException} wrapping an {@link AiException}.
+   *
+   * <p>Example async agent turn:
+   *
+   * <pre>{@code
+   * client.sendAsync(aiRequest)
+   *       .thenComposeAsync(response -> processResponseAsync(response, state))
+   *       .exceptionally(ex -> buildFailedResult(ex.getCause()));
+   * }</pre>
+   *
+   * @param request the normalised request; must not be null
+   * @return a future that completes with the response or completes exceptionally on failure
+   * @throws AiException eagerly if capability checks fail before the HTTP call is submitted
+   */
+  CompletableFuture<AiResponse> sendAsync(AiRequest request) throws AiException;
 
   /**
    * Returns the declared capabilities of the endpoint/model.

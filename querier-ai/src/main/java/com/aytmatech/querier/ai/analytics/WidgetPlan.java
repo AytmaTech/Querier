@@ -19,7 +19,11 @@ import java.util.Optional;
  *       {@link com.aytmatech.querier.ai.analytics.DashboardPlanCompiler} will call {@link
  *       com.aytmatech.querier.Select#rawQuery(String)} directly.
  * </ul>
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchRequest}
+ *     and {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class WidgetPlan {
 
   private final String title;

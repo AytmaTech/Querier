@@ -42,7 +42,8 @@ public class ChartDataMapper {
    * ChartDataset}, the corresponding column value from each row is collected as the numeric data
    * array.
    *
-   * @param rows raw result from {@link QueryRunner#run(com.aytmatech.querier.Select)}
+   * @param rows raw result from {@link
+   *     com.aytmatech.querier.QueryRunner#run(com.aytmatech.querier.Select)}
    * @param labelColumn the result-set column whose values become the axis labels
    * @param datasets one or more dataset definitions, each targeting a different column
    * @return a fully populated {@link ChartData} ready for rendering

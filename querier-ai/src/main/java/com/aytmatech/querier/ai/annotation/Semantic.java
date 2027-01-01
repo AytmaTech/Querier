@@ -25,7 +25,13 @@ import java.lang.annotation.Target;
  *
  * <p>The annotation may be placed on either the getter method or the backing field; the inspector
  * checks the getter first, then falls back to the field with the derived name.
+ *
+ * @deprecated Since 2.1.0. Semantic metadata is now expressed through {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierTool#description()} and {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierParam#description()} on catalog tool methods. The
+ *     SQL-first path that read this annotation is deprecated.
  */
+@Deprecated(since = "2.1.0")
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})

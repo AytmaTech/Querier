@@ -24,7 +24,12 @@ import java.util.regex.Pattern;
  *   <li>Table names not found in the schema are collected into the {@code unknownTables} list
  *       supplied by the caller (pass {@code null} to discard them).
  * </ul>
+ *
+ * @deprecated Since 2.1.0. SQL validation and parsing are only needed for the deprecated SQL-first
+ *     generation path. Use {@link com.aytmatech.querier.ai.dispatch.QueryDispatcher} with
+ *     developer-defined {@link com.aytmatech.querier.ai.catalog.QuerierTool} methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class SqlAliasResolver {
 
   /**

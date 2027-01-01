@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 class AiEndpointTest {
 
-  private static AiEndpoint.Builder validBuilder() {
+  private AiEndpoint.Builder validBuilder() {
     return AiEndpoint.builder()
         .baseUrl("https://api.example.com/v1")
         .apiKey("secret-key")

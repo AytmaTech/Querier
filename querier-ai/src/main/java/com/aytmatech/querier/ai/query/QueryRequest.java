@@ -15,7 +15,11 @@ import java.util.Objects;
  *     .entities(Customer.class, Order.class)
  *     .build();
  * }</pre>
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DispatchRequest} and {@link
+ *     com.aytmatech.querier.ai.dispatch.DispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class QueryRequest {
 
   private final String prompt;

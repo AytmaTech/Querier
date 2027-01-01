@@ -92,7 +92,9 @@ public class Select {
    * @param sql a complete, validated SQL SELECT statement
    * @return a {@code Select} instance whose output methods return {@code sql} verbatim
    * @throws IllegalArgumentException if {@code sql} is null or blank
+   * @deprecated Since 2.1.0.
    */
+  @Deprecated(since = "2.1.0")
   public static Select rawQuery(String sql) {
     if (sql == null || sql.isBlank()) {
       throw new IllegalArgumentException("rawQuery sql must not be null or blank");

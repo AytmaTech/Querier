@@ -19,7 +19,12 @@ import java.util.regex.Pattern;
  *
  * <p>Alias resolution is delegated entirely to {@link SqlAliasResolver} so that the mapping logic
  * is shared with {@link SqlToSelectParser} and tested once.
+ *
+ * @deprecated Since 2.1.0. SQL validation and parsing are only needed for the deprecated SQL-first
+ *     generation path. Use {@link com.aytmatech.querier.ai.dispatch.QueryDispatcher} with
+ *     developer-defined {@link com.aytmatech.querier.ai.catalog.QuerierTool} methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class SqlSchemaValidator {
 
   /** Matches dot-notation column references: alias.column or table.column */

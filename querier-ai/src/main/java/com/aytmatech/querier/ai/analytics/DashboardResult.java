@@ -28,7 +28,11 @@ import java.util.Optional;
  *     result.validationIssues().forEach(System.err::println);
  * }
  * }</pre>
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchRequest}
+ *     and {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class DashboardResult {
 
   private final String prompt;
