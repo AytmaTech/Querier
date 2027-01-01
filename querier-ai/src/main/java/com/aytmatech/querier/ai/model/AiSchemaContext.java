@@ -23,7 +23,12 @@ import java.util.Optional;
  * <pre>{@code
  * AiSchemaContext ctx = AiSchemaInspector.inspect("PostgreSQL", Customer.class, Order.class);
  * }</pre>
+ *
+ * @deprecated Since 2.1.0. The SQL-first generation path that required schema context is
+ *     deprecated. Use {@link com.aytmatech.querier.ai.catalog.QueryCatalog} with {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierTool}-annotated methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class AiSchemaContext {
 
   private final List<AiEntitySchema> schemas;

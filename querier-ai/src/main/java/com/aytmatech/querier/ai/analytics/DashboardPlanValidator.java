@@ -19,7 +19,11 @@ import java.util.stream.Collectors;
  * <ul>
  *   <li>Raw SQL widgets ({@link WidgetPlan#hasRawSql()}) — validated by {@link SqlSchemaValidator}.
  * </ul>
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchRequest}
+ *     and {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class DashboardPlanValidator {
 
   private static final Set<String> VALID_CHART_TYPES =

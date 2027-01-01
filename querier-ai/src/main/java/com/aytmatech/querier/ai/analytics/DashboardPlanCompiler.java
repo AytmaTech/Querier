@@ -22,7 +22,11 @@ import com.aytmatech.querier.dashboard.DashboardWidget;
  *   <li>If {@link WidgetPlan#hasRawSql()} is {@code true} — the validated SQL string is wrapped
  *       directly via {@link Select#rawQuery(String)}. This is the SQL-first AI path.
  * </ul>
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchRequest}
+ *     and {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class DashboardPlanCompiler {
 
   private DashboardPlanCompiler() {}

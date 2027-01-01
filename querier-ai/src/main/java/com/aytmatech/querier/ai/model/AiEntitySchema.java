@@ -11,7 +11,12 @@ import java.util.Optional;
  *
  * <p>Created by {@link AiSchemaInspector} from the entity's annotations and getter signatures.
  * Contains resolved table name, all inspectable fields, and optional business metadata.
+ *
+ * @deprecated Since 2.1.0. The SQL-first generation path that required schema context is
+ *     deprecated. Use {@link com.aytmatech.querier.ai.catalog.QueryCatalog} with {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierTool}-annotated methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class AiEntitySchema {
 
   private final Class<?> entityClass;

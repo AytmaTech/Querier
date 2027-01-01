@@ -10,7 +10,11 @@ import java.util.Objects;
  *
  * <p>Contains the dashboard title, layout hint, and one or more {@link WidgetPlan}s. Validated and
  * compiled by {@link DashboardPlanValidator} and {@link DashboardPlanCompiler} respectively.
+ *
+ * @deprecated Since 2.1.0. Use {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchRequest}
+ *     and {@link com.aytmatech.querier.ai.dispatch.DashboardDispatchResult} instead.
  */
+@Deprecated(since = "2.1.0")
 public final class DashboardPlan {
 
   private final String title;

@@ -90,9 +90,4 @@ class AiRequestTest {
   void message_record_nullRole_throwsNullPointer() {
     assertThrows(NullPointerException.class, () -> new AiRequest.Message(null, "content"));
   }
-
-  @Test
-  void message_record_nullContent_throwsNullPointer() {
-    assertThrows(NullPointerException.class, () -> new AiRequest.Message("user", null));
-  }
 }

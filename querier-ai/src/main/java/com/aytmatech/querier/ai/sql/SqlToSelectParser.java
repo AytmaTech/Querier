@@ -14,7 +14,12 @@ import java.util.Map;
  *
  * <p>Entity resolution is delegated to {@link SqlAliasResolver} (same logic used by the validator)
  * so both classes always agree on which entity is primary.
+ *
+ * @deprecated Since 2.1.0. SQL validation and parsing are only needed for the deprecated SQL-first
+ *     generation path. Use {@link com.aytmatech.querier.ai.dispatch.QueryDispatcher} with
+ *     developer-defined {@link com.aytmatech.querier.ai.catalog.QuerierTool} methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class SqlToSelectParser {
 
   private SqlToSelectParser() {}

@@ -8,6 +8,7 @@ import com.aytmatech.querier.ai.query.QueryRequest;
 import com.aytmatech.querier.ai.query.QueryResult;
 import com.aytmatech.querier.annotation.Table;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.Test;
 
 /** Tests for {@link QuerierAi#query(QueryRequest)} complementing {@link QuerierAiRetryTest}. */
@@ -45,6 +46,15 @@ class QuerierAiQueryTest {
       }
       String json = responses.get(callIndex++);
       return AiResponse.builder().text(json).structuredContent(json).build();
+    }
+
+    @Override
+    public CompletableFuture<AiResponse> sendAsync(AiRequest request) throws AiException {
+      if (responses.isEmpty())
+        throw new AiException(AiErrorCategory.PROVIDER_ERROR, "No more stub responses");
+      String json = responses.get(callIndex++);
+      return CompletableFuture.completedFuture(
+          AiResponse.builder().text(json).structuredContent(json).build());
     }
 
     int callCount() {

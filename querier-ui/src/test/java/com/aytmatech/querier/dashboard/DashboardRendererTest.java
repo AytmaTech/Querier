@@ -2,6 +2,7 @@ package com.aytmatech.querier.dashboard;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.aytmatech.querier.QueryRunner;
 import com.aytmatech.querier.Select;
 import java.util.List;
 import java.util.Map;

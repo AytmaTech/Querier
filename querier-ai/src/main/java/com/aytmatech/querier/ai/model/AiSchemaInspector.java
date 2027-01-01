@@ -17,7 +17,12 @@ import java.util.List;
  * AI prompt context with business-domain vocabulary.
  *
  * <p>No second schema system is introduced — all name resolution delegates to {@link NameResolver}.
+ *
+ * @deprecated Since 2.1.0. The SQL-first generation path that required schema context is
+ *     deprecated. Use {@link com.aytmatech.querier.ai.catalog.QueryCatalog} with {@link
+ *     com.aytmatech.querier.ai.catalog.QuerierTool}-annotated methods instead.
  */
+@Deprecated(since = "2.1.0")
 public final class AiSchemaInspector {
 
   private AiSchemaInspector() {}
