@@ -385,8 +385,19 @@ public final class PgDialectFunctions {
     String direction = ascending ? "ASC" : "DESC";
     return DbFunction.of(
         "STRING_AGG",
-        List.of(DbFunction.col(col), DbFunction.lit(separator)),
-        " ORDER BY " + orderTcn.tableName() + "." + orderTcn.columnName() + " " + direction);
+        List.of(
+            DbFunction.col(col),
+            DbFunction.raw(
+                "'"
+                    + separator
+                    + "'"
+                    + " ORDER BY "
+                    + orderTcn.tableName()
+                    + "."
+                    + orderTcn.columnName()
+                    + " "
+                    + direction)),
+        null);
   }
 
   /**
